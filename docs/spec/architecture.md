@@ -30,13 +30,13 @@ A rational is stored as two `BigInt` values, with:
 
 ### Monomial
 
-A multivariate monomial is represented by a vector of natural number exponents associated with a stable variable order.
+A multivariate monomial is represented by a vector of `u32` exponents. Exponents follow the alphabetical order of the variables, which is shared by the whole computation. Adding exponents is checked for overflow.
 
 ### Polynomial
 
 A polynomial is a canonical collection of monomials associated with rational coefficients:
 - zero coefficients are removed;
 - identical monomials are combined;
-- storage and display order is deterministic.
+- terms are displayed by decreasing total degree, then in lexicographic order.
 
-The exact structure may be adjusted after comparing the options (for example, `BTreeMap` or a sorted vector representation).
+The collection is a `BTreeMap`. See [decision 0009](../decisions/0009-polynomial-representation.md).

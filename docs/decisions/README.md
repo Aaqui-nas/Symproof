@@ -12,5 +12,6 @@ One structural decision per file. An accepted decision is never changed silently
 | [0006](0006-simple-parser.md) | Start with a simple lexer and parser | accepted |
 | [0007](0007-mit-license.md) | Publish under the MIT License | accepted |
 | [0008](0008-bigint-rationals.md) | Use `BigInt` for rationals | accepted |
+| [0009](0009-polynomial-representation.md) | Represent polynomials as sorted maps of monomials | accepted |
 
 To add one, copy [template.md](template.md). Unsettled topics are listed in [open-questions.md](../open-questions.md).
