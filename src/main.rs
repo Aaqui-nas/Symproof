@@ -1,5 +1,7 @@
+use num_bigint::BigInt;
+
 fn main() {
-    println!("{}", gcd(48, 18));
+    println!("{}", gcd(BigInt::from(48), BigInt::from(18)));
     println!("{}", divides(3, 4));
 }
 
@@ -7,18 +9,22 @@ fn divides(d: u64, n: u64) -> bool {
     n.is_multiple_of(d)
 }
 
-fn gcd(mut a: u64, mut b: u64) -> u64 {
-    while b != 0 {
-        let res = a % b;
+fn gcd(mut a: BigInt, mut b: BigInt) -> BigInt {
+    while b != BigInt::ZERO {
+        let remainder = a % &b;
         a = b;
-        b = res;
+        b = remainder;
     }
-    a
+    if a < BigInt::ZERO { -a } else { a }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn big(n: i64) -> BigInt {
+        BigInt::from(n)
+    }
 
     #[test]
     fn three_divides_twelve() {
@@ -68,38 +74,52 @@ mod tests {
 
     #[test]
     fn gcd_of_48_and_18_is_6() {
-        assert_eq!(gcd(48, 18), 6);
+        assert_eq!(gcd(big(48), big(18)), big(6));
     }
 
     #[test]
     fn gcd_accepts_smaller_number_first() {
-        assert_eq!(gcd(18, 48), 6);
+        assert_eq!(gcd(big(18), big(48)), big(6));
     }
 
     #[test]
     fn gcd_of_coprime_numbers_is_one() {
-        assert_eq!(gcd(35, 64), 1);
+        assert_eq!(gcd(big(35), big(64)), big(1));
     }
 
     #[test]
     fn gcd_with_zero_as_second_argument_is_the_first() {
-        assert_eq!(gcd(12, 0), 12);
+        assert_eq!(gcd(big(12), big(0)), big(12));
     }
 
     #[test]
     fn gcd_with_zero_as_first_argument_is_the_second() {
-        assert_eq!(gcd(0, 12), 12);
+        assert_eq!(gcd(big(0), big(12)), big(12));
     }
 
     #[test]
     fn gcd_of_zero_and_zero_is_zero_by_convention() {
-        assert_eq!(gcd(0, 0), 0);
+        assert_eq!(gcd(big(0), big(0)), big(0));
     }
 
     #[test]
-    fn gcd_handles_largest_u64() {
-        assert_eq!(gcd(u64::MAX, u64::MAX), u64::MAX);
-        assert_eq!(gcd(u64::MAX, u64::MAX - 1), 1);
+    fn gcd_is_never_negative() {
+        for (a, b) in [(-48, 18), (48, -18), (-48, -18)] {
+            assert_eq!(gcd(big(a), big(b)), big(6), "gcd({a}, {b})");
+        }
+    }
+
+    #[test]
+    fn gcd_of_zero_and_negative_number_is_positive() {
+        assert_eq!(gcd(big(-12), big(0)), big(12));
+        assert_eq!(gcd(big(0), big(-12)), big(12));
+    }
+
+    #[test]
+    fn gcd_handles_numbers_larger_than_u64() {
+        let power = big(2).pow(100);
+        assert!(power > BigInt::from(u64::MAX));
+        assert_eq!(gcd(&power * 3, &power * 5), power);
     }
 
     #[test]
@@ -112,7 +132,8 @@ mod tests {
                         expected = d;
                     }
                 }
-                assert_eq!(gcd(a, b), expected, "gcd({a}, {b})");
+                let result = gcd(BigInt::from(a), BigInt::from(b));
+                assert_eq!(result, BigInt::from(expected), "gcd({a}, {b})");
             }
         }
     }
