@@ -36,6 +36,33 @@ impl Rational {
             denominator,
         })
     }
+
+    pub fn is_zero(&self) -> bool {
+        self.numerator == 0.into()
+    }
+
+    pub fn is_negative(&self) -> bool {
+        self.numerator < 0.into()
+    }
+
+    pub fn is_one(&self) -> bool {
+        self.numerator == 1.into() && self.denominator == 1.into()
+    }
+
+    pub fn abs(&self) -> Self {
+        if self.is_negative() {
+            self.negated()
+        } else {
+            self.clone()
+        }
+    }
+
+    pub fn negated(&self) -> Self {
+        Self {
+            numerator: -self.numerator.clone(),
+            denominator: self.denominator.clone(),
+        }
+    }
 }
 
 impl Add for &Rational {

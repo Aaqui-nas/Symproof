@@ -1,6 +1,8 @@
+mod polynomial;
 mod rational;
 
 use num_bigint::BigInt;
+use polynomial::Polynomial;
 use rational::Rational;
 
 fn main() {
@@ -13,6 +15,12 @@ fn main() {
     let b = Rational::new(BigInt::from(1), BigInt::from(3)).unwrap();
     println!("{}", &a + &b);
     println!("{:?}", &a / &b);
+
+    let variables = vec!["x".to_string()];
+    let one = Rational::new(BigInt::from(1), BigInt::from(1)).unwrap();
+    let x = Polynomial::variable(variables.clone(), 0);
+    let x_plus_1 = &x + &Polynomial::constant(variables, one);
+    println!("{}", &x_plus_1 * &x_plus_1);
 }
 
 fn divides(d: u64, n: u64) -> bool {
