@@ -2,15 +2,10 @@
 
 Nothing listed here has been decided. Once settled, a question becomes a record in [decisions/](decisions/README.md) and is removed from this list.
 
-## Before phase 2 — `expand`
-
-- Should a minimal AST be defined in phase 2? Multiplying canonical polynomials already amounts to expanding.
-- What limits should apply to oversized computations, such as `(x+y+z)^1000000`?
-
 ## Before phase 3 — Language
 
-- How should unary minus (`-x^2`), implicit multiplication (`2x`) and compound constant divisors (`x/(3-1)`) be handled?
-- What status should be given to errors with no proposition to verify, such as a syntax error?
+- What is the precedence of unary minus in `-x^2`, and should implicit multiplication (`2x`) be accepted?
+- What status should be given to errors with no proposition to verify, such as a syntax error or an exceeded computation limit?
 
 ## Before phase 4 — Lean
 

@@ -17,7 +17,13 @@ Source
 
 The AST preserves the structure of the user's text. The internal mathematical representation is canonical and optimized for computation. These two representations must not be confused.
 
+The left-hand side of the Lean statement comes from the AST, never from the internal polynomial.
+
 ## Proposed data model
+
+### Expression
+
+An expression is a tree of numbers, variables and operations, without `expand`, which is a command. See [decision 0010](../decisions/0010-expression-tree.md).
 
 ### Rational
 

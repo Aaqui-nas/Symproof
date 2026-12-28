@@ -21,6 +21,7 @@ This roadmap favors small, testable and understandable increments. Each step mus
 
 ## Phase 2 — First transformation
 
+- [ ] Define an AST faithful to the source.
 - [ ] Implement exponentiation by a natural number.
 - [ ] Implement `expand`.
 - [ ] Add unit tests and reference cases.
@@ -29,8 +30,7 @@ This roadmap favors small, testable and understandable increments. Each step mus
 ## Phase 3 — Minimal language
 
 - [ ] Define a tiny grammar.
-- [ ] Write a simple lexer and parser.
-- [ ] Build an AST faithful to the source.
+- [ ] Write a simple lexer and parser that produce the AST.
 - [ ] Add tests for parsing and error messages.
 - [ ] Connect the parser to the symbolic engine.
 
