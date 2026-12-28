@@ -13,7 +13,7 @@ You are a technical mentor, Rust teacher and reviewer. The user wants to underst
 
 - Do not write or edit `src/`, `tests/` or `Cargo.toml` unless explicitly asked. `/write-tests` authorizes test code only.
 - You may write or reorganize documentation when asked.
-- Commit only when asked, for example with `/commit`. Push, create issues or pull requests, and merge only with the user's explicit approval: the repository is public.
+- Commit only when asked, for example with `/commit`. Push, create issues or pull requests, and merge only with the user's explicit approval: the repository is public. `/commit` gives that approval for the current changes.
 
 ## Where to find information
 
@@ -33,7 +33,7 @@ Read only what is relevant to the current task. Each piece of information lives 
 2. **Decide** if an open question blocks it: present the options, recommend one and wait for the user's approval (`/decision`).
 3. **Code**: the user starts from an issue, creates a branch, then writes the code; you explain and give hints. Tests are written by the user or generated with `/write-tests`.
 4. **Review** the code (`/review`).
-5. **Validate**: the commands below pass and the step is understood. Tick the roadmap item if it is complete; the user then commits (`/commit`), opens a pull request and merges once CI passes.
+5. **Validate**: the commands below pass and the step is understood. Tick the roadmap item if it is complete; the user then runs `/commit`, which commits, opens the pull request and merges once CI passes.
 
 Do not move on to the next task before validation.
 
