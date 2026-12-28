@@ -15,5 +15,6 @@ One structural decision per file. An accepted decision is never changed silently
 | [0009](0009-polynomial-representation.md) | Represent polynomials as sorted maps of monomials | accepted |
 | [0010](0010-expression-tree.md) | Represent source expressions with a mathematical AST | accepted |
 | [0011](0011-computation-limits.md) | Limit the size of computations | accepted |
+| [0012](0012-syntax-rules.md) | Define the syntax rules and error results | accepted |
 
 To add one, copy [template.md](template.md). Unsettled topics are listed in [open-questions.md](../open-questions.md).

@@ -20,6 +20,7 @@ The goal is not to replace Lean, nor to create a general-purpose proof assistant
 | Document | Topic |
 |---|---|
 | [mvp-scope.md](mvp-scope.md) | What version 0.1 does, what it excludes, and its acceptance criteria |
+| [syntax.md](syntax.md) | Grammar, names and rejected inputs |
 | [semantics.md](semantics.md) | Mathematical rules: rationals, division, powers |
 | [architecture.md](architecture.md) | Processing pipeline and data model |
 | [verification.md](verification.md) | Statuses, Lean verification and trust conditions |
