@@ -6,7 +6,7 @@ This roadmap favors small, testable and understandable increments. Each step mus
 
 - [x] Create the Git repository.
 - [x] Initialize a Rust project with Cargo.
-- [ ] Add formatting, linting and tests.
+- [x] Add formatting, linting and tests.
 - [x] Write a first minimal program that compiles.
 - [ ] Document tool versions.
 
