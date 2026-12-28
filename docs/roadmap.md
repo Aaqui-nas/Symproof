@@ -12,9 +12,9 @@ This roadmap favors small, testable and understandable increments. Each step mus
 
 ## Phase 1 — Mathematical foundations
 
-- [ ] Define the exact rational type.
-- [ ] Implement normalization, addition, subtraction, multiplication and valid division.
-- [ ] Test invariants and edge cases.
+- [x] Define the exact rational type.
+- [x] Implement normalization, addition, subtraction, multiplication and valid division.
+- [x] Test invariants and edge cases.
 - [ ] Define the representation of a monomial.
 - [ ] Define the canonical representation of a polynomial.
 - [ ] Implement polynomial addition, subtraction and multiplication.

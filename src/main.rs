@@ -1,8 +1,18 @@
+mod rational;
+
 use num_bigint::BigInt;
+use rational::Rational;
 
 fn main() {
+    println!("{:?}", Rational::new(BigInt::from(3), BigInt::from(4)));
+    println!("{:?}", Rational::new(BigInt::from(1), BigInt::from(0)));
     println!("{}", gcd(BigInt::from(48), BigInt::from(18)));
     println!("{}", divides(3, 4));
+
+    let a = Rational::new(BigInt::from(1), BigInt::from(2)).unwrap();
+    let b = Rational::new(BigInt::from(1), BigInt::from(3)).unwrap();
+    println!("{}", &a + &b);
+    println!("{:?}", &a / &b);
 }
 
 fn divides(d: u64, n: u64) -> bool {
