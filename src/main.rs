@@ -15,7 +15,7 @@ fn gcd(mut a: BigInt, mut b: BigInt) -> BigInt {
         a = b;
         b = remainder;
     }
-    if a < BigInt::ZERO {-a} else {a}
+    if a < BigInt::ZERO { -a } else { a }
 }
 
 #[cfg(test)]
