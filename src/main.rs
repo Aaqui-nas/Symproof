@@ -1,6 +1,12 @@
+mod expand;
+mod expression;
 mod polynomial;
 mod rational;
 
+use expand::expand;
+use expression::Expression::{
+    self, Add, Divide, Multiply, Negate, Number, Power, Subtract, Variable,
+};
 use num_bigint::BigInt;
 use polynomial::Polynomial;
 use rational::Rational;
@@ -21,6 +27,33 @@ fn main() {
     let x = Polynomial::variable(variables.clone(), 0);
     let x_plus_1 = &x + &Polynomial::constant(variables, one);
     println!("{}", &x_plus_1 * &x_plus_1);
+
+    let variable = |name: &str| Box::new(Variable(name.to_string()));
+    let number = |n: u32| Box::new(Number(BigInt::from(n)));
+
+    // (x + 1)^2
+    show(Power(Box::new(Add(variable("x"), number(1))), 2));
+
+    // (x/2 - y/3)^2
+    let half_x = Box::new(Divide(variable("x"), number(2)));
+    let third_y = Box::new(Divide(variable("y"), number(3)));
+    show(Power(Box::new(Subtract(half_x, third_y)), 2));
+
+    // (x + 2*y - 3*z)^3
+    let two_y = Box::new(Multiply(number(2), variable("y")));
+    let three_z = Box::new(Multiply(number(3), variable("z")));
+    let sum = Box::new(Add(variable("x"), two_y));
+    show(Power(Box::new(Subtract(sum, three_z)), 3));
+
+    // -x / 0
+    show(Divide(Box::new(Negate(variable("x"))), number(0)));
+}
+
+fn show(expression: Expression) {
+    match expand(&expression) {
+        Ok(polynomial) => println!("{polynomial}"),
+        Err(error) => println!("error: {error:?}"),
+    }
 }
 
 fn divides(d: u64, n: u64) -> bool {

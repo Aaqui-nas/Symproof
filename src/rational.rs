@@ -63,6 +63,10 @@ impl Rational {
             denominator: self.denominator.clone(),
         }
     }
+
+    pub fn bit_size(&self) -> u64 {
+        self.numerator.bits().max(self.denominator.bits())
+    }
 }
 
 impl Add for &Rational {

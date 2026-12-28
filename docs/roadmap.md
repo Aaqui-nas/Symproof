@@ -21,11 +21,11 @@ This roadmap favors small, testable and understandable increments. Each step mus
 
 ## Phase 2 — First transformation
 
-- [ ] Define an AST faithful to the source.
-- [ ] Implement exponentiation by a natural number.
-- [ ] Implement `expand`.
-- [ ] Add unit tests and reference cases.
-- [ ] Guarantee deterministic output.
+- [x] Define an AST faithful to the source.
+- [x] Implement exponentiation by a natural number.
+- [x] Implement `expand`.
+- [x] Add unit tests and reference cases.
+- [x] Guarantee deterministic output.
 
 ## Phase 3 — Minimal language
 

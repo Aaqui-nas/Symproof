@@ -116,6 +116,71 @@ impl Polynomial {
 
         polynomial
     }
+
+    pub fn term_count(&self) -> usize {
+        self.terms.len()
+    }
+
+    pub fn max_degree(&self) -> u32 {
+        self.terms
+            .keys()
+            .map(|monomial| monomial.degree)
+            .max()
+            .unwrap_or(0)
+    }
+
+    pub fn constant_value(&self) -> Option<Rational> {
+        if self.terms.is_empty() {
+            return Some(Rational::new(0.into(), 1.into()).unwrap());
+        }
+
+        if self.terms.len() != 1 {
+            return None;
+        }
+
+        let (monomial, coefficient) = self.terms.iter().next()?;
+
+        if monomial.degree != 0 {
+            return None;
+        }
+
+        Some(coefficient.clone())
+    }
+
+    pub fn max_coefficient_bits(&self) -> u64 {
+        self.terms
+            .values()
+            .map(|coefficient| coefficient.bit_size())
+            .max()
+            .unwrap_or(0)
+    }
+
+    pub fn multiply_with_limit(&self, other: &Self, max_terms: usize) -> Option<Self> {
+        assert_eq!(
+            self.variables, other.variables,
+            "polynomials must share the same variables"
+        );
+
+        let mut result = Self {
+            variables: self.variables.clone(),
+            terms: BTreeMap::new(),
+        };
+
+        for (lhs_monomial, lhs_coefficient) in &self.terms {
+            for (rhs_monomial, rhs_coefficient) in &other.terms {
+                let monomial = lhs_monomial * rhs_monomial;
+                let coefficient = lhs_coefficient * rhs_coefficient;
+
+                result.add_term(monomial, coefficient);
+
+                if result.term_count() > max_terms {
+                    return None;
+                }
+            }
+        }
+
+        Some(result)
+    }
 }
 
 impl Add for &Polynomial {
@@ -392,6 +457,21 @@ mod tests {
             expected(&[([2, 0], 1, 1), ([0, 2], -1, 1)])
         );
         assert_eq!(&x_plus_1 * &constant(0, 1), expected(&[]));
+    }
+
+    #[test]
+    fn limited_multiplication_accepts_exactly_the_limit() {
+        // (x + 1) * (y + 1) = x*y + x + y + 1
+        let one = constant(1, 1);
+        let (a, b) = (&x() + &one, &y() + &one);
+        assert_eq!(a.multiply_with_limit(&b, 4), Some(&a * &b));
+        assert_eq!(a.multiply_with_limit(&b, 3), None);
+    }
+
+    #[test]
+    #[should_panic(expected = "polynomials must share the same variables")]
+    fn limited_multiplication_with_different_variable_lists_panics() {
+        let _ = x().multiply_with_limit(&x_among_x_and_z(), 10);
     }
 
     #[test]
