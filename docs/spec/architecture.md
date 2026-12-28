@@ -21,12 +21,12 @@ The AST preserves the structure of the user's text. The internal mathematical re
 
 ### Rational
 
-A rational is stored as two signed/unsigned integers suited to the implementation, with:
+A rational is stored as two `BigInt` values, with:
 - a strictly positive denominator;
 - a numerator and denominator whose GCD is 1;
 - zero normalized to `0/1`.
 
-The concrete integer types and overflow handling must be decided before implementation. Do not ignore overflows.
+`BigInt` has no fixed size, so rational operations do not overflow. See [decision 0008](../decisions/0008-bigint-rationals.md).
 
 ### Monomial
 

@@ -2,9 +2,8 @@
 
 Nothing listed here has been decided. Once settled, a question becomes a record in [decisions/](decisions/README.md) and is removed from this list.
 
-## Before phase 1 — Rationals and polynomials
+## During phase 1 — Polynomials
 
-- Which integer types should be used for numerators and denominators? What is the overflow strategy?
 - Which Rust data structure should represent polynomials?
 - Which monomial order should be used for display and serialization?
 

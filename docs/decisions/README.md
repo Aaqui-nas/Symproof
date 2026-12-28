@@ -11,5 +11,6 @@ One structural decision per file. An accepted decision is never changed silently
 | [0005](0005-textual-syntax.md) | Use a textual syntax | accepted |
 | [0006](0006-simple-parser.md) | Start with a simple lexer and parser | accepted |
 | [0007](0007-mit-license.md) | Publish under the MIT License | accepted |
+| [0008](0008-bigint-rationals.md) | Use `BigInt` for rationals | accepted |
 
 To add one, copy [template.md](template.md). Unsettled topics are listed in [open-questions.md](../open-questions.md).
