@@ -23,6 +23,8 @@ Example reasons for `UNVERIFIED`: timeout, recursion limit, translation error, L
 
 A failed proof or a timeout is not a refutation.
 
+A status always applies to a stated proposition. Syntax errors, `expand` errors and exceeded computation limits occur before one exists, so they are reported as errors without a status. See [decision 0012](../decisions/0012-syntax-rules.md).
+
 **Important:** in 0.1, the verifier establishes equality between the source expression and the produced expression. This does not automatically prove a stronger property of the operation. For example, a verified equality is not enough to claim that a factorization is complete or that the factors are irreducible.
 
 ## Lean verification

@@ -29,7 +29,7 @@ This roadmap favors small, testable and understandable increments. Each step mus
 
 ## Phase 3 — Minimal language
 
-- [ ] Define a tiny grammar.
+- [x] Define a tiny grammar.
 - [ ] Write a simple lexer and parser that produce the AST.
 - [ ] Add tests for parsing and error messages.
 - [ ] Connect the parser to the symbolic engine.

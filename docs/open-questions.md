@@ -2,11 +2,6 @@
 
 Nothing listed here has been decided. Once settled, a question becomes a record in [decisions/](decisions/README.md) and is removed from this list.
 
-## Before phase 3 — Language
-
-- What is the precedence of unary minus in `-x^2`, and should implicit multiplication (`2x`) be accepted?
-- What status should be given to errors with no proposition to verify, such as a syntax error or an exceeded computation limit?
-
 ## Before phase 4 — Lean
 
 - Which Lean version and dependencies should be pinned, Mathlib in particular?

@@ -48,5 +48,6 @@ x^2 + 2*x + 1
 - A correct equality can be verified by Lean.
 - A deliberately incorrect equality is not marked `VERIFIED`.
 - A proof relying on `sorryAx` is never marked `VERIFIED`.
-- Errors, limits and timeouts produce `UNVERIFIED` with an explicit reason.
+- Errors before a proposition exists, including exceeded computation limits, are reported clearly without a verification status.
+- Verification errors, limits and timeouts produce `UNVERIFIED` with an explicit reason.
 - Users can run a first command from a CLI.
