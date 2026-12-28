@@ -2,11 +2,6 @@
 
 Nothing listed here has been decided. Once settled, a question becomes a record in [decisions/](decisions/README.md) and is removed from this list.
 
-## During phase 1 — Polynomials
-
-- Which Rust data structure should represent polynomials?
-- Which monomial order should be used for display and serialization?
-
 ## Before phase 2 — `expand`
 
 - Should a minimal AST be defined in phase 2? Multiplying canonical polynomials already amounts to expanding.
