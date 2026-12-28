@@ -9,7 +9,7 @@ description: Reviews Symproof's Rust code and tests as a teacher, without editin
 4. Reply in this order:
    - what works and why;
    - what must be fixed, most serious first, with `file:line`, a failing example and a hint;
-   - missing test cases;
+   - missing test cases, which `/write-tests` can add;
    - optional improvements, clearly separated.
 5. Conclude: task validated or not. If it is, ask one question to check understanding.
 
