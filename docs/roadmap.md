@@ -15,9 +15,9 @@ This roadmap favors small, testable and understandable increments. Each step mus
 - [x] Define the exact rational type.
 - [x] Implement normalization, addition, subtraction, multiplication and valid division.
 - [x] Test invariants and edge cases.
-- [ ] Define the representation of a monomial.
-- [ ] Define the canonical representation of a polynomial.
-- [ ] Implement polynomial addition, subtraction and multiplication.
+- [x] Define the representation of a monomial.
+- [x] Define the canonical representation of a polynomial.
+- [x] Implement polynomial addition, subtraction and multiplication.
 
 ## Phase 2 — First transformation
 
