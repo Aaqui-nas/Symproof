@@ -8,7 +8,7 @@ This roadmap favors small, testable and understandable increments. Each step mus
 - [x] Initialize a Rust project with Cargo.
 - [x] Add formatting, linting and tests.
 - [x] Write a first minimal program that compiles.
-- [ ] Document tool versions.
+- [x] Document tool versions.
 
 ## Phase 1 — Mathematical foundations
 

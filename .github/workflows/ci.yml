@@ -24,8 +24,8 @@ jobs:
 
       - name: Install Rust
         run: |
-          rustup toolchain install stable --profile minimal --component rustfmt,clippy
-          rustup default stable
+          rustup toolchain install
+          rustup show active-toolchain
 
       - name: Format
         run: cargo fmt --check

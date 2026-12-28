@@ -2,6 +2,10 @@
 
 The project language is English for code, documentation, issues, commits and pull requests.
 
+## Prerequisites
+
+Install [rustup](https://rustup.rs). The Rust version and components come from [`rust-toolchain.toml`](rust-toolchain.toml).
+
 ## From issue to merge
 
 1. **Issue**: every change starts from a GitHub issue describing a single goal and its acceptance criteria.
